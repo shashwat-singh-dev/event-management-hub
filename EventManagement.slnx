@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EventManagement.Api/EventManagement.Api.csproj" />
+    <Project Path="src/EventManagement.Application/EventManagement.Application.csproj" />
+    <Project Path="src/EventManagement.Domain/EventManagement.Domain.csproj" />
+    <Project Path="src/EventManagement.Infrastructure/EventManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EventManagement.Tests/EventManagement.Tests.csproj" />
+  </Folder>
+</Solution>
