@@ -1,6 +1,10 @@
 using EventManagement.Application.Auth;
+using EventManagement.Application.Bookings;
 using EventManagement.Application.Categories;
 using EventManagement.Application.Events;
+using EventManagement.Application.Notifications;
+using EventManagement.Application.Participants;
+using EventManagement.Application.Reports;
 using EventManagement.Infrastructure.Identity;
 using EventManagement.Infrastructure.Persistence;
 using EventManagement.Infrastructure.Services;
@@ -42,6 +46,10 @@ public static class DependencyInjection
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IBookingService, BookingService>();
+        services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IParticipantService, ParticipantService>();
+        services.AddScoped<IReportService, ReportService>();
 
         return services;
     }
