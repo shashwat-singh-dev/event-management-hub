@@ -58,9 +58,18 @@ builder.Services
                 var userManager = context.HttpContext.RequestServices
                     .GetRequiredService<UserManager<ApplicationUser>>();
 
-                var user = userId is null ? null : await userManager.FindByIdAsync(userId);
-                if (user is null || !user.IsActive)
-                    context.Fail("The account is inactive or no longer exists.");
+var user = userId is null ? null : await userManager.FindByIdAsync(userId);
+if (user is null || !user.IsActive)
+{
+    context.Fail("The account is inactive or no longer exists.");
+    return;
+}
+
+// A role change by an admin must take effect immediately, not when the token expires.
+var currentRoles = await userManager.GetRolesAsync(user);
+var tokenRoles = context.Principal!.FindAll("role").Select(c => c.Value);
+if (!currentRoles.OrderBy(r => r).SequenceEqual(tokenRoles.OrderBy(r => r)))
+    context.Fail("Your roles have changed. Please log in again.");
             }
         };
     });

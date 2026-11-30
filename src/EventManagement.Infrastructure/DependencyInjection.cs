@@ -4,7 +4,9 @@ using EventManagement.Application.Categories;
 using EventManagement.Application.Events;
 using EventManagement.Application.Notifications;
 using EventManagement.Application.Participants;
+using EventManagement.Application.Profile;
 using EventManagement.Application.Reports;
+using EventManagement.Application.Users;
 using EventManagement.Infrastructure.Identity;
 using EventManagement.Infrastructure.Persistence;
 using EventManagement.Infrastructure.Services;
@@ -50,6 +52,8 @@ public static class DependencyInjection
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IParticipantService, ParticipantService>();
         services.AddScoped<IReportService, ReportService>();
+        services.AddScoped<IUserAdminService, UserAdminService>();
+        services.AddScoped<IProfileService, ProfileService>();
 
         return services;
     }
