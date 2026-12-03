@@ -4,3 +4,5 @@
 **/bin/
 **/obj/
 **/dist/
+/backend/src/EventManagement.Api/wwwroot/
+
