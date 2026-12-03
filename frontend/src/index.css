@@ -1518,3 +1518,70 @@ tbody tr:hover {
   gap: 0.75rem;
   margin-top: 1rem;
 }
+
+/* ---------- Reports ---------- */
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.bar-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand-600);
+}
+
+.day-chart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+  height: 170px;
+  margin-top: 0.75rem;
+}
+
+.day-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.day-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--brand-600);
+}
+
+.day-count,
+.day-label {
+  font-size: 0.7rem;
+  color: var(--ink-500);
+}
+
+.card .grid.spaced {
+  margin: 1.25rem 0 1.5rem;
+}
