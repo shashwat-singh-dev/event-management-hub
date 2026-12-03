@@ -8,6 +8,8 @@ import Home from '../pages/public/Home'
 import Login from '../pages/public/Login'
 import NotFound from '../pages/public/NotFound'
 import Register from '../pages/public/Register'
+import EventForm from '../pages/organiser/EventForm'
+import MyEvents from '../pages/organiser/MyEvents'
 import MyBookings from '../pages/participant/MyBookings'
 import Notifications from '../pages/participant/Notifications'
 import Overview from '../pages/participant/Overview'
@@ -47,8 +49,9 @@ export default function AppRoutes() {
 
           <Route element={<ProtectedRoute roles={[ROLES.ORGANISER, ROLES.ADMIN]} />}>
             <Route path="organiser" element={<DashboardWelcome />} />
-            <Route path="organiser/events" element={<ComingSoon title="My events" stage="F3" />} />
-            <Route path="organiser/events/new" element={<ComingSoon title="Create event" stage="F3" />} />
+            <Route path="organiser/events" element={<MyEvents />} />
+            <Route path="organiser/events/new" element={<EventForm />} />
+            <Route path="organiser/events/:id/edit" element={<EventForm />} />
             <Route path="organiser/categories" element={<ComingSoon title="Categories" stage="F3" />} />
             <Route path="organiser/reports" element={<ComingSoon title="Reports" stage="F3" />} />
           </Route>
