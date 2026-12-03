@@ -108,11 +108,20 @@ else
     app.UseHttpsRedirection();
 }
 
+// Serve the built React app (copied into wwwroot at publish time).
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 app.MapHealthChecks("/health");
+
+// Unknown /api/... URLs stay real 404s. Every other unknown URL (for example /events/5)
+// gets the React app, so refreshing or sharing a deep link works.
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();

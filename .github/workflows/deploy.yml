@@ -1,0 +1,96 @@
+name: Deploy to Azure
+
+# Deploys the API and the React app together to one Azure App Service.
+# Runs automatically on every push to main, and can also be started by hand
+# from the Actions tab ("Run workflow").
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deployments at the same time, and never cancel one half-way.
+concurrency:
+  group: azure-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AZURE_WEBAPP_NAME: ems-shashwat
+  API_PROJECT: backend/src/EventManagement.Api
+  PUBLISH_DIR: publish
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build the React app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      # The API serves these files itself (UseStaticFiles + SPA fallback).
+      - name: Put the React build inside the API's wwwroot
+        run: |
+          mkdir -p "${{ env.API_PROJECT }}/wwwroot"
+          cp -r frontend/dist/. "${{ env.API_PROJECT }}/wwwroot/"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish the API (includes wwwroot)
+        run: dotnet publish "${{ env.API_PROJECT }}" -c Release -o "${{ env.PUBLISH_DIR }}"
+
+      - name: Check that the React app is in the package
+        run: test -f "${{ env.PUBLISH_DIR }}/wwwroot/index.html"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-package
+          path: ${{ env.PUBLISH_DIR }}
+          retention-days: 7
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-package
+          path: package
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: package
+
+      # The first request after a deploy can take a while: the app starts, applies
+      # migrations, and the free database may have to wake from auto-pause.
+      - name: Wait for the site to be healthy
+        run: |
+          for attempt in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net/health" || true)
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "The site did not become healthy in time."
+          exit 1
