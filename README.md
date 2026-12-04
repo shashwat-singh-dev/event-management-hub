@@ -133,19 +133,19 @@ Backend projects: `Domain` (entities and rules) ← `Application` (DTOs, interfa
 
 | Home | Browse events |
 |:---:|:---:|
-| ![Home](docs/screenshots/01-home.png) | ![Browse events](docs/screenshots/02-browse-events.png) |
+| ![Home](docs/01-home.png) | ![Browse events](docs/02-browse-events.png) |
 
 | Event details and waitlist | My bookings |
 |:---:|:---:|
-| ![Event details](docs/screenshots/03-event-details.png) | ![My bookings](docs/screenshots/04-my-bookings.png) |
+| ![Event details](docs/03-event-details.png) | ![My bookings](docs/04-my-bookings.png) |
 
 | Create event | Participants and attendance |
 |:---:|:---:|
-| ![Create event](docs/screenshots/05-create-event.png) | ![Attendance](docs/screenshots/06-attendance.png) |
+| ![Create event](docs/05-create-event.png) | ![Attendance](docs/06-attendance.png) |
 
 | Reports |
 |:---:|
-| ![Reports](docs/screenshots/07-reports.png) |
+| ![Reports](docs/07-reports.png) |
 
 ## Application workflow
 
