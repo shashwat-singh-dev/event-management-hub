@@ -9,6 +9,7 @@ import Login from '../pages/public/Login'
 import NotFound from '../pages/public/NotFound'
 import Register from '../pages/public/Register'
 import Categories from '../pages/organiser/Categories'
+import Participants from '../pages/organiser/Participants'
 import Reports from '../pages/organiser/Reports'
 import EventForm from '../pages/organiser/EventForm'
 import MyEvents from '../pages/organiser/MyEvents'
@@ -54,6 +55,7 @@ export default function AppRoutes() {
             <Route path="organiser/events" element={<MyEvents />} />
             <Route path="organiser/events/new" element={<EventForm />} />
             <Route path="organiser/events/:id/edit" element={<EventForm />} />
+            <Route path="organiser/events/:id/participants" element={<Participants />} />
             <Route path="organiser/categories" element={<Categories />} />
             <Route path="organiser/reports" element={<Reports />} />
           </Route>
