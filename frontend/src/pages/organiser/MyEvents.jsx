@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarDays, Eye, Pencil, PlusCircle } from 'lucide-react'
+import { CalendarDays, Eye, Pencil, PlusCircle, UserCheck } from 'lucide-react'
 import Alert from '../../components/ui/Alert'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
@@ -194,6 +194,11 @@ export default function MyEvents() {
                           <Link to={`/events/${event.id}`} className="btn btn-secondary btn-sm">
                             <Eye size={14} /> View
                           </Link>
+                          {event.status !== 'Draft' && (
+                            <Link to={`/organiser/events/${event.id}/participants`} className="btn btn-primary btn-sm">
+                              <UserCheck size={14} /> Participants &amp; attendance
+                            </Link>
+                          )}
                           {(event.status === 'Draft' || event.status === 'Published') && (
                             <Link to={`/organiser/events/${event.id}/edit`} className="btn btn-secondary btn-sm">
                               <Pencil size={14} /> Edit

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CalendarCheck, Download, Hourglass, Percent, Ticket, UserCheck } from 'lucide-react'
 import Alert from '../../components/ui/Alert'
 import BarList from '../../components/BarList'
@@ -121,9 +122,14 @@ function EventReport() {
               <strong>{data.title}</strong> <Badge tone={eventStatusTone[data.status]}>{data.status}</Badge>
               <div className="muted small">{formatDateTime(data.startTimeUtc)}</div>
             </div>
-            <Button variant="secondary" size="sm" loading={downloading} onClick={download}>
-              <Download size={14} /> Participants CSV
-            </Button>
+            <div className="action-row">
+              <Link to={`/organiser/events/${eventId}/participants`} className="btn btn-primary btn-sm">
+                <UserCheck size={14} /> Mark attendance
+              </Link>
+              <Button variant="secondary" size="sm" loading={downloading} onClick={download}>
+                <Download size={14} /> Participants CSV
+              </Button>
+            </div>
           </div>
 
           <div className="grid grid-3 spaced">
